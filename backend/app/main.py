@@ -1,7 +1,15 @@
 from fastapi import FastAPI
 
-app = FastAPI(title = "Event Ticket Booking System")
+from app import models  # noqa: F401  (registers the tables)
+from app.database import Base, engine
+from app.routers import auth
+
+Base.metadata.create_all(bind=engine)
+
+app = FastAPI(title="Event Ticket Booking System")
+app.include_router(auth.router)
+
 
 @app.get("/api/health")
 def health_check():
-    return {"status" : "ok"}
+    return {"status": "ok"}
