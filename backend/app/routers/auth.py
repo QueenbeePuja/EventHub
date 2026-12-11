@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 
 from app import models, schemas
 from app.database import get_db
-from app.security import hash_password
+from app.security import create_access_token, hash_password, verify_password
 
 router = APIRouter(prefix="/api/auth", tags=["auth"])
 
@@ -33,3 +33,15 @@ def register(payload: schemas.UserCreate, db: Session = Depends(get_db)):
     db.commit()
     db.refresh(user)
     return user
+
+@router.post("/login", response_model=schemas.TokenOut)
+def login(payload: schemas.LoginRequest, db: Session = Depends(get_db)):
+    user = db.scalar(select(models.User).where(models.User.email == payload.email))
+    if user is None or not verify_password(payload.password, user.hashed_password):
+        # Same message for both cases, so attackers can't tell which emails exist.
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Invalid email or password",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+    return schemas.TokenOut(access_token=create_access_token(user.id))
