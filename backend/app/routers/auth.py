@@ -2,6 +2,8 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.dependencies import get_current_user
+
 from app import models, schemas
 from app.database import get_db
 from app.security import create_access_token, hash_password, verify_password
@@ -45,3 +47,8 @@ def login(payload: schemas.LoginRequest, db: Session = Depends(get_db)):
             headers={"WWW-Authenticate": "Bearer"},
         )
     return schemas.TokenOut(access_token=create_access_token(user.id))
+
+@router.get("/me", response_model=schemas.UserOut)
+def read_current_user(current_user: models.User = Depends(get_current_user)):
+    return current_user
+
