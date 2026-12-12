@@ -1,7 +1,7 @@
 from datetime import datetime
 
 from sqlalchemy import DateTime, Float, ForeignKey, Integer, String
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database import Base
 from app.timeutils import utc_now
@@ -41,5 +41,6 @@ class Booking(Base):
     total_price: Mapped[float] = mapped_column(Float)
     booked_at: Mapped[datetime] = mapped_column(DateTime, default=utc_now)  # naive UTC
     status: Mapped[str] = mapped_column(String(20), default="confirmed")
+    event: Mapped["Event"] = relationship()
 
 

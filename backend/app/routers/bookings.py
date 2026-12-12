@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException, status
-from sqlalchemy import update
-from sqlalchemy.orm import Session
+from sqlalchemy import select, update
+from sqlalchemy.orm import Session, selectinload
 
 from app import models, schemas
 from app.database import get_db
@@ -52,3 +52,19 @@ def book_tickets(
     db.commit()
     db.refresh(booking)
     return booking
+
+@router.get("/api/bookings/me", response_model=list[schemas.BookingDetailOut])
+def my_bookings(
+    db: Session = Depends(get_db),
+    current_user: models.User = Depends(get_current_user),
+):
+    """The logged-in user's bookings, newest first, each with its event."""
+    query = (
+        select(models.Booking)
+        .where(models.Booking.user_id == current_user.id)
+        .options(selectinload(models.Booking.event))
+        .order_by(models.Booking.booked_at.desc(), models.Booking.id.desc())
+    )
+    return list(db.scalars(query))
+
+

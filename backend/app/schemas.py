@@ -96,7 +96,10 @@ class BookingOut(BaseModel):
     def serialize_booked_at(self, value: datetime) -> str:
         return value.replace(tzinfo=timezone.utc).isoformat().replace("+00:00", "Z")
 
+class BookingDetailOut(BookingOut):
+    """A booking together with the event it is for (for the My Bookings page)."""
 
+    event: EventOut
 
 
 
