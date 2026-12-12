@@ -67,3 +67,21 @@ class EventOut(BaseModel):
     def serialize_starts_at(self, value: datetime) -> str:
         """Send the time as UTC with a 'Z' so the frontend reads it correctly."""
         return value.replace(tzinfo=timezone.utc).isoformat().replace("+00:00", "Z")
+
+class EventUpdate(EventCreate):
+    """PUT replaces every field, so it accepts the same body as create."""
+
+
+class AddSeats(BaseModel):
+    seats: int = Field(gt=0)
+
+
+
+
+
+
+
+
+
+
+    
