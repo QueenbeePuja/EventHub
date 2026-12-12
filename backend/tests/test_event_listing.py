@@ -2,28 +2,6 @@ import pytest
 
 
 @pytest.fixture
-def create_event(client, admin_headers):
-    """Factory fixture: create an event through the API as an admin."""
-
-    def _create(code, **overrides):
-        payload = {
-            "code": code,
-            "name": "Rock Night",
-            "venue": "City Arena",
-            "category": "concert",
-            "starts_at": "2030-03-10T18:00:00Z",
-            "ticket_price": 500.0,
-            "seats_available": 100,
-        }
-        payload.update(overrides)
-        response = client.post("/api/events", json=payload, headers=admin_headers)
-        assert response.status_code == 201
-        return response.json()
-
-    return _create
-
-
-@pytest.fixture
 def sample_events(create_event):
     """Three upcoming events that differ in every searchable field."""
     create_event("ROCK")
