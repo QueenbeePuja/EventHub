@@ -6,6 +6,7 @@ from pydantic import (
     ConfigDict,
     EmailStr,
     Field,
+    StrictInt,
     field_serializer,
     field_validator,
 )
@@ -75,7 +76,25 @@ class EventUpdate(EventCreate):
 class AddSeats(BaseModel):
     seats: int = Field(gt=0)
 
+class BookingCreate(BaseModel):
+    # StrictInt: only a real whole number is accepted (not 1.5, "2" or "two").
+    tickets: StrictInt = Field(ge=1)
 
+
+class BookingOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    event_id: int
+    user_id: int
+    tickets: int
+    total_price: float
+    booked_at: datetime
+    status: str
+
+    @field_serializer("booked_at")
+    def serialize_booked_at(self, value: datetime) -> str:
+        return value.replace(tzinfo=timezone.utc).isoformat().replace("+00:00", "Z")
 
 
 
