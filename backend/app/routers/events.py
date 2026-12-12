@@ -123,6 +123,17 @@ def delete_event(
     _admin: models.User = Depends(require_admin),
 ):
     event = _get_event_or_404(db, event_id)
+
+    booking_count = db.scalar(
+        select(func.count())
+        .select_from(models.Booking)
+        .where(models.Booking.event_id == event_id)
+    )
+    if booking_count:
+        raise HTTPException(
+            status.HTTP_409_CONFLICT, "Cannot delete an event that has bookings"
+        )
+
     db.delete(event)
     db.commit()
 
