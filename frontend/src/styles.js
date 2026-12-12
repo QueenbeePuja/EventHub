@@ -5,8 +5,8 @@ export const inputClass =
   "focus:ring-[#9270c5]/10";
 
 export const buttonClass =
-  "w-full rounded-xl bg-gradient-to-r from-[#7655b5] to-[#9970d1] " +
-  "py-3 font-semibold text-white shadow-lg shadow-purple-500/20 " +
+  "w-full rounded-xl bg-[#3368A0] " +
+  "py-3 font-semibold text-white shadow-lg shadow-[#3368A0]/20 " +
   "transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl " +
-  "hover:brightness-105 active:translate-y-0 " +
+  "hover:bg-[#285783] active:translate-y-0 " +
   "disabled:cursor-not-allowed disabled:opacity-50";

@@ -1,8 +1,14 @@
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { AuthProvider } from "./AuthContext";
-import { GuestRoute, ProtectedRoute } from "./components/RouteGuards";
+import {
+  AdminRoute,
+  GuestRoute,
+  ProtectedRoute,
+} from "./components/RouteGuards";
+import AdminEvents from "./pages/AdminEvents";
 import Events from "./pages/Events";
 import Login from "./pages/Login";
+import MyBookings from "./pages/MyBookings";
 import Register from "./pages/Register";
 
 export default function App() {
@@ -34,7 +40,22 @@ export default function App() {
               </ProtectedRoute>
             }
           />
-          <Route path="*" element={<Navigate to="/" replace />} />
+          <Route
+            path="/bookings"
+            element={
+              <ProtectedRoute>
+                <MyBookings />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin"
+            element={
+              <AdminRoute>
+                <AdminEvents />
+              </AdminRoute>
+            }
+          />
         </Routes>
       </AuthProvider>
     </BrowserRouter>

@@ -25,3 +25,11 @@ export function GuestRoute({ children }) {
   if (user) return <Navigate to="/" replace />;
   return children;
 }
+/** Only admins may see the page; normal users go back to the events page. */
+export function AdminRoute({ children }) {
+  const { user, loading } = useAuth();
+  if (loading) return <FullPageMessage>Loading...</FullPageMessage>;
+  if (!user) return <Navigate to="/login" replace />;
+  if (user.role !== "admin") return <Navigate to="/" replace />;
+  return <Layout>{children}</Layout>;
+}
