@@ -28,6 +28,8 @@ function SeatsBadge({ seats }) {
 
 export default function EventCard({ event, onBook }) {
   const soldOut = event.seats_available === 0;
+  // The list only shows upcoming events, but a page left open can go stale.
+  const started = new Date(event.starts_at) <= new Date();
 
   const colors = getCategoryColors(event.category);
 
@@ -73,11 +75,11 @@ export default function EventCard({ event, onBook }) {
 
       <button
         type="button"
-        disabled={soldOut}
+        disabled={soldOut || started}
         onClick={() => onBook(event)}
         className={`${buttonClass} mt-4`}
       >
-        {soldOut ? "Sold out" : "Book tickets"}
+        {soldOut ? "Sold out" : started ? "Event started" : "Book tickets"}
       </button>
     </article>
   );
