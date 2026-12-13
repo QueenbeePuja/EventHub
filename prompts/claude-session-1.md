@@ -715,7 +715,7 @@ plugins: anyio-4.16.0, cov-7.1.0
 collected 0 items / 1 error
 
 ================================== ERRORS ===================================
-********\_\_\_******** ERROR collecting tests/test_health.py ********\_\_\_********
+**\*\*\*\***\_\_\_**\*\*\*\*** ERROR collecting tests/test_health.py **\*\*\*\***\_\_\_**\*\*\*\***
 ImportError while importing test module 'E:\Incubyte Assesment\event-booking\backend\tests\test_health.py'.
 Hint: make sure your test modules/packages have valid Python names.
 Traceback:
@@ -4336,6 +4336,7 @@ fetch(`${API_URL}/api/health`)
 }, [])
 
 return (
+
 <div className="min-h-screen bg-slate-900 text-white flex items-center justify-center">
 <div className="text-center">
 <h1 className="text-4xl font-bold">Event Ticket Booking</h1>
@@ -4573,6 +4574,7 @@ frontend/src/components/AuthCard.jsx is the shared card layout for the login and
 jsx
 export default function AuthCard({ title, subtitle, children, footer }) {
 return (
+
 <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 px-4">
 <div className="w-full max-w-md rounded-2xl bg-white/5 p-8 shadow-xl ring-1 ring-white/10">
 <h1 className="text-3xl font-bold text-white">{title}</h1>
@@ -4622,6 +4624,7 @@ subtitle="Log in to book your next event."
 footer={
 <>
 New here?{' '}
+
 <Link to="/register" className="text-indigo-300 hover:underline">
 Create an account
 </Link>
@@ -4708,6 +4711,7 @@ subtitle="It takes less than a minute."
 footer={
 <>
 Already registered?{' '}
+
 <Link to="/login" className="text-indigo-300 hover:underline">
 Log in
 </Link>
@@ -4778,6 +4782,7 @@ export default function Layout({ children }) {
 const { user, logout } = useAuth()
 
 return (
+
 <div className="min-h-screen bg-slate-900 text-white">
 <header className="border-b border-white/10 bg-slate-950/60">
 <nav className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
@@ -4816,6 +4821,7 @@ import Layout from './Layout'
 
 function FullPageMessage({ children }) {
 return (
+
 <div className="flex min-h-screen items-center justify-center bg-slate-900 text-slate-300">
 {children}
 </div>
@@ -4855,6 +4861,7 @@ api('/api/events')
 }, [])
 
 return (
+
 <div>
 <h1 className="text-2xl font-bold">Upcoming events</h1>
 {error && <p className="mt-4 text-red-300">{error}</p>}
@@ -5296,6 +5303,7 @@ fetch(`${API_URL}/api/health`)
 }, [])
 
 return (
+
 <div className="min-h-screen bg-slate-900 text-white flex items-center justify-center">
 <div className="text-center">
 <h1 className="text-4xl font-bold">Event Ticket Booking</h1>
@@ -5604,6 +5612,7 @@ import Layout from './Layout'
 
 function FullPageMessage({ children }) {
 return (
+
 <div className="flex min-h-screen items-center justify-center bg-slate-900 text-slate-300">
 {children}
 </div>
@@ -5646,6 +5655,7 @@ frontend/src/components/AuthCard.jsx is the shared card layout for login and reg
 jsx
 export default function AuthCard({ title, subtitle, children, footer }) {
 return (
+
 <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 px-4">
 <div className="w-full max-w-md rounded-2xl bg-white/5 p-8 shadow-xl ring-1 ring-white/10">
 <h1 className="text-3xl font-bold text-white">{title}</h1>
@@ -5695,6 +5705,7 @@ subtitle="Log in to book your next event."
 footer={
 <>
 New here?{' '}
+
 <Link to="/register" className="text-indigo-300 hover:underline">
 Create an account
 </Link>
@@ -5781,6 +5792,7 @@ subtitle="It takes less than a minute."
 footer={
 <>
 Already registered?{' '}
+
 <Link to="/login" className="text-indigo-300 hover:underline">
 Log in
 </Link>
@@ -5851,6 +5863,7 @@ export default function Layout({ children }) {
 const { user, logout } = useAuth()
 
 return (
+
 <div className="min-h-screen bg-slate-900 text-white">
 <header className="border-b border-white/10 bg-slate-950/60">
 <nav className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
@@ -5897,6 +5910,7 @@ api('/api/events')
 }, [])
 
 return (
+
 <div>
 <h1 className="text-2xl font-bold">Upcoming events</h1>
 {error && <p className="mt-4 text-red-300">{error}</p>}
@@ -6024,6 +6038,7 @@ const highlights = [
 
 export default function AuthCard({ title, subtitle, children, footer }) {
 return (
+
 <div className="grid min-h-screen bg-slate-950 lg:grid-cols-2">
 {/_ Brand panel: hidden on small screens _/}
 <aside className="relative hidden flex-col justify-between overflow-hidden bg-gradient-to-br from-indigo-600 via-violet-600 to-fuchsia-600 p-12 lg:flex">
@@ -6326,11 +6341,13 @@ className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red
 Edit B (link): Find:
 
 jsx
+
 <Link to="/register" className="text-indigo-300 hover:underline">
 
 Replace with:
 
 jsx
+
 <Link
             to="/register"
             className="font-semibold text-[#7655b5] transition-colors hover:text-[#9970d1] hover:underline"
@@ -6458,6 +6475,7 @@ export default function Layout({ children }) {
 const { user, logout } = useAuth();
 
 return (
+
 <div className="min-h-screen bg-gradient-to-br from-[#f3eafa] via-[#fbeff4] to-[#fff4ec] text-[#30243c]">
 <header className="sticky top-0 z-20 border-b border-white/60 bg-white/60 backdrop-blur-md">
 <nav className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
@@ -6525,6 +6543,7 @@ export default function EventCard({ event, onBook }) {
 const soldOut = event.seats_available === 0;
 
 return (
+
 <article className="flex flex-col rounded-2xl border border-white/70 bg-white/70 p-5 shadow-lg shadow-purple-900/5 backdrop-blur transition hover:-translate-y-0.5 hover:shadow-xl">
 <div className="flex items-start justify-between gap-3">
 <span className="rounded-full bg-[#ece3f7] px-3 py-1 text-xs font-semibold capitalize text-[#5b3a99]">
@@ -6629,6 +6648,7 @@ clearTimeout(timer);
 }, [filters]);
 
 return (
+
 <div>
 <h1 className="text-3xl font-bold tracking-tight">Upcoming events</h1>
 <p className="mt-1 text-[#897e90]">Find something to do and book your seats.</p>
@@ -6784,6 +6804,7 @@ const stepButton =
 "flex h-11 w-11 items-center justify-center rounded-xl border border-[#e7dfea] bg-white text-xl font-bold text-[#4c2365] transition hover:bg-[#f5effa] disabled:cursor-not-allowed disabled:opacity-40";
 
 return (
+
 <div
       className="fixed inset-0 z-30 flex items-center justify-center bg-[#30243c]/50 px-4 backdrop-blur-sm"
       onClick={onClose}
@@ -6938,6 +6959,7 @@ setReloadKey((key) => key + 1); // refresh the seats left
 }
 
 return (
+
 <div>
 <h1 className="text-3xl font-bold tracking-tight">Upcoming events</h1>
 <p className="mt-1 text-[#897e90]">Find something to do and book your seats.</p>
@@ -7085,6 +7107,7 @@ if (!ok) return;
 }
 
 return (
+
 <div>
 <h1 className="text-3xl font-bold tracking-tight">My bookings</h1>
 <p className="mt-1 text-[#897e90]">Everything you have booked, including cancelled bookings.</p>
@@ -7166,6 +7189,7 @@ export default function Layout({ children }) {
 const { user, logout } = useAuth();
 
 return (
+
 <div className="min-h-screen bg-gradient-to-br from-[#f3eafa] via-[#fbeff4] to-[#fff4ec] text-[#30243c]">
 <header className="sticky top-0 z-20 border-b border-white/60 bg-white/60 backdrop-blur-md">
 <nav className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-3">
@@ -7319,6 +7343,7 @@ return () => window.removeEventListener("keydown", onKey);
 }, [onClose]);
 
 return (
+
 <div
 className="fixed inset-0 z-30 flex items-center justify-center bg-[#30243c]/50 px-4 py-6 backdrop-blur-sm"
 onClick={closeOnBackdrop ? onClose : undefined} >
@@ -7423,6 +7448,7 @@ isEdit
 }
 onClose={onClose}
 closeOnBackdrop={false} >
+
 <form onSubmit={handleSubmit} className="space-y-4">
 <div className="grid gap-4 sm:grid-cols-2">
 <Field label="Event code">
@@ -7568,6 +7594,7 @@ return (
 title="Add seats"
 subtitle={`${event.name} currently has ${event.seats_available} seats available.`}
 onClose={onClose} >
+
 <form onSubmit={handleSubmit} className="space-y-4">
 <label className="block text-xs font-semibold uppercase tracking-wide text-[#6b5a78]">
 Seats to add
@@ -7671,6 +7698,7 @@ const outline =
 "rounded-xl border bg-white px-4 py-2 text-sm font-semibold transition";
 
 return (
+
 <div>
 <section className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#3368A0] via-[#4D88AE] to-[#66A3BF] px-8 py-7 shadow-xl shadow-[#3368A0]/10 sm:px-12 sm:py-9">
 <div className="relative z-10 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
@@ -7981,6 +8009,7 @@ jsx
 import { getCategoryColors } from "../categoryColors";
 Find the whole <ul className="mt-4 space-y-4"> ... </ul> block that lists the events, and replace it with this:
 jsx
+
 <ul className="mt-4 space-y-4">
 {events.map((event) => {
 const colors = getCategoryColors(event.category);
@@ -8454,6 +8483,7 @@ Then find your whole {/_ Category Navigation _/} section, from <section classNam
 
 jsx
 {/_ Category Navigation _/}
+
 <section className="mt-7 mb-5">
 <div className="mb-3 flex items-center justify-between">
 <h2 className="text-lg font-bold text-[#46335e]">
@@ -8567,6 +8597,7 @@ Use CSS to show the name in capitals. The stored name stays "Admin", and only th
 In frontend/src/components/Layout.jsx, find:
 
 jsx
+
 <p className="text-sm font-semibold text-[#46335e]">
 {user.name}
 </p>
@@ -8574,6 +8605,7 @@ jsx
 and replace it with:
 
 jsx
+
 <p className="text-sm font-semibold uppercase tracking-wide text-[#46335e]">
 {user.name}
 </p>
@@ -9290,3 +9322,30 @@ When it's done, run findstr /n "EDIT" README.md again. It should print nothing. 
 
 git add .
 git commit -m "docs: finish the My AI Usage reflection and photo credits" -m "The reflection is written in my own words. Claude only helped check the wording." -m "Co-authored-by: Claude <noreply@anthropic.com>"
+(venv) E:\Incubyte Assesment\event-booking>git remote -v
+origin https://github.com/QueenbeePuja/EventHub (fetch)
+origin https://github.com/QueenbeePuja/EventHub (push)
+
+(venv) E:\Incubyte Assesment\event-booking>git --no-pager log --oneline -5
+3e7d9ba (HEAD -> master, origin/master) docs: update the AI chat history link
+c713700 docs: finish the My AI Usage reflection and photo credits
+64202f9 docs: finish the My AI Usage reflection and photo credits
+f69f032 docs: write the project README
+74d6cf4 docs: add test report and coverage results
+
+Your last commit, 3e7d9ba, has the chat-link update, and it's identical to origin/master, so the code is on GitHub. I'll check whether that repository is public.
+
+Your bundle and your GitHub repository are identical, since both end at commit 3e7d9ba, so you can submit either. The GitHub repository QueenbeePuja/EventHub is public right now. I checked it without signing in, and it loads and lists backend, frontend, docs, prompts and the README.
+
+The only thing you need to decide is which one to submit. Both are accepted.
+
+    Submit the GitHub link	Submit the bundle (PUJA.bundle)
+
+What reviewers get A link to open A file to upload
+Visibility of your code Public, so anyone can see or copy it Private, only the reviewers have it
+What you need to do Paste the link where the email asks Upload the file, and make the GitHub repository private
+If you submit the GitHub link
+Open https://github.com/QueenbeePuja/EventHub in an incognito window.
+Scroll down to the README and check that all the screenshots show and nothing looks broken.
+Open the prompts folder and check your chat link file is there.
+Submit the link.
