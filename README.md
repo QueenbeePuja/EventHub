@@ -248,8 +248,6 @@ I set up and ran everything on my machine, made every commit, tested each featur
 
 ### Reflection
 
-[EDIT: write this in your own words. Some points you can use if they are true for you:]
-
 - AI let me build a full-stack application in two days with frameworks I had never used, and because it explained things in Spring Boot terms, I understood the structure instead of only copying it.
 - The test-first workflow gave me a way to check the AI's code: each test told me whether a piece worked, and I did not need to trust it blindly.
 - The risk is committing code I cannot explain, so my rule was to read each file before committing and to be able to say what it does.
