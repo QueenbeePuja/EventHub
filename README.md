@@ -225,7 +225,7 @@ The frontend was checked manually in the browser (login, search, booking, cancel
 
 ### Tools
 
-I used **Claude** (by Anthropic) in the Claude app throughout this assessment. [EDIT: keep this sentence only if it is true, and add any other AI tool you used.] The complete chat history is in the [`prompts/`](prompts/) folder.
+I used **Claude** (by Anthropic) in the Claude app throughout this assessment. The complete chat history is in the [`prompts/`](prompts/) folder.
 
 ### How I used it
 
@@ -257,4 +257,4 @@ I set up and ran everything on my machine, made every commit, tested each featur
 
 ## Credits
 
-Background photographs from Unsplash. [EDIT: add the photographers' names and links for both images. One filename suggests Pavel Okrema.]
+Background photographs from Unsplash: [photo by Pavel Okrema](https://unsplash.com/photos/casNrM9ub6o) and [name of the second photo's photographer](link to the second photo).
