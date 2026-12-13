@@ -14,7 +14,7 @@ const emptyFilters = {
   from_date: "",
   to_date: "",
 };
-
+const categoryTabs = ["Concert", "Conference", "Theatre", "Sports"];
 function Field({ label, children }) {
   return (
     <label className="block text-xs font-semibold uppercase tracking-wide text-[#6b5a78]">
@@ -118,6 +118,7 @@ export default function Events() {
       )}
 
       {/* Category Navigation */}
+      {/* Category Navigation */}
       <section className="mt-7 mb-5">
         <div className="mb-3 flex items-center justify-between">
           <h2 className="text-lg font-bold text-[#46335e]">
@@ -129,26 +130,28 @@ export default function Events() {
         </div>
 
         <div className="flex flex-wrap gap-3">
-          {[
-            "All Events",
-            "Music",
-            "Sports",
-            "Technology",
-            "Comedy",
-            "Arts",
-            "Workshops",
-          ].map((category, index) => (
-            <span
-              key={category}
-              className={`cursor-default rounded-full border px-5 py-2.5 text-sm font-semibold transition ${
-                index === 0
-                  ? "border-[#3368A0] bg-[#3368A0] text-white shadow-md shadow-[#3368A0]/20"
-                  : "border-[#e7dfea] bg-white/70 text-[#634d70] hover:border-[#66A3BF]"
-              }`}
-            >
-              {category}
-            </span>
-          ))}
+          {["All Events", ...categoryTabs].map((label) => {
+            const value = label === "All Events" ? "" : label.toLowerCase();
+            const active = filters.category.trim().toLowerCase() === value;
+
+            return (
+              <button
+                key={label}
+                type="button"
+                aria-pressed={active}
+                onClick={() =>
+                  setFilters((current) => ({ ...current, category: value }))
+                }
+                className={`rounded-full border px-5 py-2.5 text-sm font-semibold transition ${
+                  active
+                    ? "border-[#3368A0] bg-[#3368A0] text-white shadow-md shadow-[#3368A0]/20"
+                    : "border-[#e7dfea] bg-white/70 text-[#634d70] hover:border-[#66A3BF]"
+                }`}
+              >
+                {label}
+              </button>
+            );
+          })}
         </div>
       </section>
 
