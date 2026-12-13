@@ -43,7 +43,7 @@ export default function Layout({ children }) {
           {/* User section */}
           <div className="flex items-center gap-4">
             <div className="hidden text-right sm:block">
-              <p className="text-sm font-semibold text-[#46335e]">
+              <p className="text-sm font-semibold uppercase tracking-wide text-[#46335e]">
                 {user.name}
               </p>
 
